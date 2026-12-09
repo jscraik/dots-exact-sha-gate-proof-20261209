@@ -1,7 +1,6 @@
 name: Synthetic exact-SHA suite
 on:
-  push:
-    branches: ['candidate/**']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

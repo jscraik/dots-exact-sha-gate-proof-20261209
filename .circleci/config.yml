@@ -1,0 +1,20 @@
+version: 2.1
+
+jobs:
+  exact-sha-fixture-suite:
+    machine:
+      image: ubuntu-2204:2026.10.1
+    resource_class: medium
+    steps:
+      - checkout
+      - run:
+          name: Run the complete fixture suite on the checked-out SHA
+          command: |
+            test "$(git rev-parse HEAD)" = "$CIRCLE_SHA1"
+            git rev-parse HEAD
+            python3 -B -m unittest discover -s . -p 'test_fixture.py' -v
+
+workflows:
+  exact-sha-proof:
+    jobs:
+      - exact-sha-fixture-suite
